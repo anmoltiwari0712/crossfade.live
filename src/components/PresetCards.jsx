@@ -24,7 +24,7 @@ const THEME_STYLES = {
 
 export default function PresetCards({ onSelectPreset }) {
   return (
-    <section id="presets" className="py-16 md:py-20 px-5">
+    <section id="presets" className="scroll-mt-28 py-16 md:py-20 px-5">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-12">
           <p className="font-mono text-[11px] font-bold tracking-[0.12em] uppercase text-[#c4b1d4] mb-2.5">

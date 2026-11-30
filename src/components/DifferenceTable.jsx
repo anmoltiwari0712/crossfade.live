@@ -3,7 +3,7 @@ import { COMPARISON_ROWS } from '../data/content';
 
 export default function DifferenceTable() {
   return (
-    <section id="difference" className="py-16 md:py-20 px-5">
+    <section id="difference" className="scroll-mt-28 py-16 md:py-20 px-5">
       <div className="max-w-3xl mx-auto">
         <div className="text-center mb-10">
           <p className="font-mono text-[11px] font-bold tracking-[0.12em] uppercase text-[#ffd2d7] mb-2.5">

@@ -71,7 +71,7 @@ export default function LiveAudioDemo({ duration, setDuration, curve, setCurve, 
   const playheadX = (mixState.p * 360).toFixed(1);
 
   return (
-    <section id="experience" className="py-16 md:py-20 px-5 bg-[#0b0b0b] border-y border-white/10">
+    <section id="experience" className="scroll-mt-28 py-16 md:py-20 px-5 bg-[#0b0b0b] border-y border-white/10">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-12">
           <p className="font-mono text-[11px] font-bold tracking-[0.12em] uppercase text-[#ffd2d7] mb-2.5">

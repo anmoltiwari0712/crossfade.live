@@ -202,7 +202,7 @@ export default function BugReportSection() {
   }
 
   return (
-    <section id="report" className="py-16 md:py-20 bg-[#0b0b0b] border-y border-white/10 px-5">
+    <section id="report" className="scroll-mt-28 py-16 md:py-20 bg-[#0b0b0b] border-y border-white/10 px-5">
       <div className="max-w-3xl mx-auto">
         <div className="text-center mb-10">
           <p className="font-mono text-[11px] font-bold tracking-[0.12em] uppercase text-[#ffd2d7] mb-2.5">

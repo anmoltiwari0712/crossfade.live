@@ -21,16 +21,42 @@ export default function App() {
   const [route, setRoute] = useState(getRouteFromHash);
 
   useEffect(() => {
+    function scrollToHash() {
+      const hash = window.location.hash;
+      if (hash && hash !== '#/source' && hash !== '#top') {
+        try {
+          const el = document.querySelector(hash);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth' });
+          }
+        } catch {
+          // ignore invalid selector
+        }
+      }
+    }
+
+    // Scroll to section on initial page load (e.g. #report, #experience, #presets)
+    scrollToHash();
+    const t1 = setTimeout(scrollToHash, 100);
+    const t2 = setTimeout(scrollToHash, 300);
+
     function handleHashChange() {
       const next = getRouteFromHash();
       setRoute(next);
       if (next !== 'home') {
         window.scrollTo({ top: 0, behavior: 'instant' });
+      } else {
+        setTimeout(scrollToHash, 50);
       }
     }
+
     window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
-  }, []);
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+      window.removeEventListener('hashchange', handleHashChange);
+    };
+  }, [route]);
 
   function handleSelectPreset(seconds, nextCurve) {
     setDuration(seconds);
@@ -54,6 +80,12 @@ export default function App() {
           document.querySelector(sectionHash)?.scrollIntoView({ behavior: 'smooth' });
         }
       });
+    } else {
+      if (sectionHash === '#top') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        document.querySelector(sectionHash)?.scrollIntoView({ behavior: 'smooth' });
+      }
     }
   }
 
