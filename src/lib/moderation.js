@@ -109,11 +109,13 @@ export function normalizeForCheck(input) {
     .trim();
 }
 
-export function containsAbuseOrSpam(raw) {
+export function containsAbuseOrSpam(raw, options = {}) {
   const text = String(raw || '').trim();
   if (!text) return null;
 
-  if (SPAM_URL_PATTERN.test(text) || SUSPICIOUS_DOMAIN_PATTERN.test(text)) {
+  const isEmail = options.allowEmail && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text);
+
+  if (!isEmail && !options.allowLinks && (SPAM_URL_PATTERN.test(text) || SUSPICIOUS_DOMAIN_PATTERN.test(text))) {
     return 'Promotional links and spam are not allowed here.';
   }
 
