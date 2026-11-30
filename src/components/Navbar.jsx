@@ -60,7 +60,7 @@ export default function Navbar({ onNavigateHome }) {
           </span>
           <span className="text-xl font-extrabold tracking-tight text-white">CrossFade</span>
           <span className="font-mono text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#ffd2d7]/15 text-[#ffd2d7]">
-            v2.0
+            v3.0
           </span>
         </a>
 

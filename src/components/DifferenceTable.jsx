@@ -17,7 +17,7 @@ export default function DifferenceTable() {
           </p>
         </div>
 
-        <div className="w-full" role="table" aria-label="Youutube Music default vs CrossFade v2.0">
+        <div className="w-full" role="table" aria-label="Youutube Music default vs CrossFade v3.0">
           <div
             className="grid grid-cols-[1.45fr_0.75fr_0.75fr] items-end border-b border-white pb-4 text-sm font-bold"
             role="row"
@@ -34,7 +34,7 @@ export default function DifferenceTable() {
               role="columnheader"
             >
               CrossFade
-              <span className="block text-[11px] font-normal text-white/80">v2.0</span>
+              <span className="block text-[11px] font-normal text-white/80">v3.0</span>
             </div>
           </div>
 
