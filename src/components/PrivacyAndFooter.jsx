@@ -131,7 +131,7 @@ export default function PrivacyAndFooter({
       {/* Spotify-style Black Multi-column Footer */}
       <footer className="bg-black border-t border-white/10 pt-14 pb-10 px-5">
         <div className="max-w-6xl mx-auto">
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 pb-10 border-b border-white/15">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.15fr_0.9fr_1.15fr_0.9fr_1fr] gap-8 pb-10 border-b border-white/15">
             <div>
               <a href="#top" onClick={handleSectionClick('#top')} className="flex items-center gap-2.5 mb-3">
                 <span className="w-8 h-8 rounded-full bg-white p-1 flex items-center justify-center">
@@ -169,10 +169,6 @@ export default function PrivacyAndFooter({
               <h4 className="font-mono text-[11px] uppercase tracking-wider text-[#b3b3b3] mb-1">Developer</h4>
               <a href={LINKS.portfolio} target="_blank" rel="noopener noreferrer" className="text-white hover:text-[#1ed760]">Portfolio (bilkulanmol.vercel.app)</a>
               <a href={LINKS.githubProfile} target="_blank" rel="noopener noreferrer" className="text-white hover:text-[#1ed760]">GitHub (@anmoltiwari0712)</a>
-              <a href={LINKS.buyMeACoffee} target="_blank" rel="noopener noreferrer" className="text-[#ffc862] hover:text-[#ffd688] font-semibold inline-flex items-center gap-1.5">
-                <Coffee size={14} />
-                <span>Buy Me a Coffee</span>
-              </a>
               <a href="#/source" onClick={handleSourceClick} className="text-white hover:text-[#1ed760]">Source Code</a>
               <a href={LINKS.email} className="text-white hover:text-[#1ed760]">Contact Anmol</a>
             </div>
@@ -183,6 +179,22 @@ export default function PrivacyAndFooter({
               <a href="#report" onClick={handleSectionClick('#report')} className="text-white hover:text-[#1ed760]">Report a Bug</a>
               <a href="/llms.txt" target="_blank" rel="noopener noreferrer" className="text-white hover:text-[#1ed760]">LLMs.txt (AI Spec)</a>
               <a href="https://www.w3.org/TR/webaudio/" target="_blank" rel="noopener noreferrer" className="text-white hover:text-[#1ed760]">W3C Web Audio API</a>
+            </div>
+
+            <div className="flex flex-col items-start gap-2.5 text-sm">
+              <h4 className="font-mono text-[11px] uppercase tracking-wider text-[#b3b3b3] mb-1">Support</h4>
+              <a
+                href={LINKS.buyMeACoffee}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#ffc862] hover:bg-[#ffd688] text-black font-bold text-xs transition-transform hover:scale-105"
+              >
+                <Coffee size={14} />
+                <span>Buy Me a Coffee</span>
+              </a>
+              <p className="text-xs text-[#b3b3b3] leading-relaxed">
+                CrossFade is free forever. Coffee fuels late-night updates.
+              </p>
             </div>
           </div>
 
