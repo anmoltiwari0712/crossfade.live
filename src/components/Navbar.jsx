@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Coffee, Menu, X } from 'lucide-react';
 import { LINKS } from '../data/content';
 import { useStoreStats } from '../hooks/useStoreStats';
 
@@ -49,11 +49,11 @@ export default function Navbar({ onNavigateHome }) {
         </div>
       </aside>
 
-      <nav className="max-w-6xl mx-auto px-5 h-20 flex items-center justify-between md:grid md:grid-cols-[1fr_auto_1fr] md:gap-4" aria-label="Primary">
+      <nav className="max-w-6xl mx-auto px-5 h-20 flex items-center justify-between gap-4" aria-label="Primary">
         <a
           href="#top"
           onClick={() => handleLinkClick('#top')}
-          className="flex items-center gap-2.5 group justify-self-start"
+          className="flex items-center gap-2.5 group shrink-0"
         >
           <span className="w-9 h-9 rounded-full bg-white p-1 flex items-center justify-center transition-transform group-hover:scale-105">
             <img src="./icon128.png" alt="" className="w-full h-full rounded-full" />
@@ -79,14 +79,16 @@ export default function Navbar({ onNavigateHome }) {
         </div>
 
         {/* Right Desktop Actions */}
-        <div className="hidden md:flex items-center justify-self-end gap-5 text-sm font-bold whitespace-nowrap">
+        <div className="hidden md:flex items-center shrink-0 gap-5 text-sm font-bold whitespace-nowrap">
           <a
-            href={LINKS.portfolio}
+            href={LINKS.buyMeACoffee}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[#b3b3b3] hover:text-white transition-colors"
+            className="inline-flex items-center gap-1.5 text-[#ffc862] hover:text-[#ffd688] transition-colors"
+            title="Support CrossFade on Buy Me a Coffee"
           >
-            Developer
+            <Coffee size={15} />
+            <span>Buy Me a Coffee</span>
           </a>
           <a
             href={LINKS.cws}
@@ -123,22 +125,14 @@ export default function Navbar({ onNavigateHome }) {
             </a>
           ))}
           <a
-            href={LINKS.portfolio}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => setOpen(false)}
-            className="text-[#b3b3b3] hover:text-white"
-          >
-            Developer
-          </a>
-          <a
             href={LINKS.buyMeACoffee}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setOpen(false)}
-            className="text-[#ffc862] hover:text-[#ffd688]"
+            className="inline-flex items-center gap-2 text-[#ffc862] hover:text-[#ffd688]"
           >
-            Buy Me a Coffee
+            <Coffee size={16} />
+            <span>Buy Me a Coffee</span>
           </a>
           <a
             href={LINKS.cws}
