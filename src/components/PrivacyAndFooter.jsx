@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, Coffee } from 'lucide-react';
 import { LINKS, PRIVACY_FAQS } from '../data/content';
 
 export default function PrivacyAndFooter({
@@ -100,7 +100,7 @@ export default function PrivacyAndFooter({
                 <p className="text-[#b3b3b3] text-sm md:text-base max-w-xl mb-6">
                   Spotify figured this out years ago. Meanwhile Youutube Music still leaves you staring into the void between songs.
                 </p>
-                <div>
+                <div className="flex flex-wrap items-center justify-center gap-3.5">
                   <a
                     href={LINKS.cws}
                     target="_blank"
@@ -109,10 +109,19 @@ export default function PrivacyAndFooter({
                   >
                     Add to Chrome. It’s About Time
                   </a>
-                  <p className="text-xs text-[#b3b3b3] mt-3">
-                    Free. Lightweight. No nonsense. Just better transitions.
-                  </p>
+                  <a
+                    href={LINKS.buyMeACoffee}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#ffc862] hover:bg-[#ffd688] text-black font-bold text-sm transition-transform hover:scale-105"
+                  >
+                    <Coffee size={16} />
+                    <span>Buy Me a Coffee</span>
+                  </a>
                 </div>
+                <p className="text-xs text-[#b3b3b3] mt-3.5">
+                  Free forever & 100% local. If CrossFade saves your playlists, buying a coffee keeps late-night updates coming!
+                </p>
               </div>
             </div>
           </section>
@@ -160,6 +169,10 @@ export default function PrivacyAndFooter({
               <h4 className="font-mono text-[11px] uppercase tracking-wider text-[#b3b3b3] mb-1">Developer</h4>
               <a href={LINKS.portfolio} target="_blank" rel="noopener noreferrer" className="text-white hover:text-[#1ed760]">Portfolio (bilkulanmol.vercel.app)</a>
               <a href={LINKS.githubProfile} target="_blank" rel="noopener noreferrer" className="text-white hover:text-[#1ed760]">GitHub (@anmoltiwari0712)</a>
+              <a href={LINKS.buyMeACoffee} target="_blank" rel="noopener noreferrer" className="text-[#ffc862] hover:text-[#ffd688] font-semibold inline-flex items-center gap-1.5">
+                <Coffee size={14} />
+                <span>Buy Me a Coffee</span>
+              </a>
               <a href="#/source" onClick={handleSourceClick} className="text-white hover:text-[#1ed760]">Source Code</a>
               <a href={LINKS.email} className="text-white hover:text-[#1ed760]">Contact Anmol</a>
             </div>

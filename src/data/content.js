@@ -7,6 +7,7 @@ export const LINKS = {
   rawEmail: 'oanmoltiwari7@gmail.com',
   formspreeId: 'xeagqkdv',
   email: 'mailto:oanmoltiwari7@gmail.com?subject=CrossFade%20v3.0%20%E2%80%94%20Hello!',
+  buyMeACoffee: 'https://buymeacoffee.com/bilkulanmol',
 };
 
 export const COMPARISON_ROWS = [

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Coffee, Menu, X } from 'lucide-react';
 import { LINKS } from '../data/content';
 import { useStoreStats } from '../hooks/useStoreStats';
 
@@ -79,7 +79,7 @@ export default function Navbar({ onNavigateHome }) {
         </div>
 
         {/* Right Desktop Actions */}
-        <div className="hidden md:flex items-center justify-self-end gap-5 text-sm font-bold whitespace-nowrap">
+        <div className="hidden md:flex items-center justify-self-end gap-3 lg:gap-4 text-sm font-bold whitespace-nowrap">
           <a
             href={LINKS.portfolio}
             target="_blank"
@@ -87,6 +87,16 @@ export default function Navbar({ onNavigateHome }) {
             className="text-[#b3b3b3] hover:text-white transition-colors"
           >
             Developer
+          </a>
+          <a
+            href={LINKS.buyMeACoffee}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#ffc862]/15 hover:bg-[#ffc862] border border-[#ffc862]/40 text-[#ffc862] hover:text-black font-bold transition-all hover:scale-105"
+            title="Support CrossFade on Buy Me a Coffee"
+          >
+            <Coffee size={15} />
+            <span>Buy me a coffee</span>
           </a>
           <a
             href={LINKS.cws}
@@ -132,11 +142,21 @@ export default function Navbar({ onNavigateHome }) {
             Developer
           </a>
           <a
+            href={LINKS.buyMeACoffee}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setOpen(false)}
+            className="mt-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#ffc862] hover:bg-[#ffd688] text-black font-bold"
+          >
+            <Coffee size={16} />
+            <span>Buy Me a Coffee</span>
+          </a>
+          <a
             href={LINKS.cws}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setOpen(false)}
-            className="mt-1 text-center px-5 py-3 rounded-full bg-[#1ed760] text-black font-bold"
+            className="text-center px-5 py-3 rounded-full bg-[#1ed760] text-black font-bold"
           >
             Add to Chrome
           </a>
