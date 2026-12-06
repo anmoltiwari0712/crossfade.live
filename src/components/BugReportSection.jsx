@@ -24,9 +24,23 @@ const BUG_CATEGORIES = [
   'Other bug',
 ];
 
+const UNINSTALL_CATEGORIES = [
+  "Didn't activate / didn't hear any crossfade",
+  'Audio cutoff, glitch, or silence gap',
+  'Missing a feature I wanted',
+  'Slowed down tab or caused playback issues',
+  'Switched away from Youutube Music',
+  'Other reason',
+];
+
 export default function BugReportSection() {
+  const isUninstall =
+    typeof window !== 'undefined' &&
+    new URLSearchParams(window.location.search).get('uninstall') === '1';
+  const categories = isUninstall ? UNINSTALL_CATEGORIES : BUG_CATEGORIES;
+
   const [state, handleFormspreeSubmit, resetFormspree] = useForm(LINKS.formspreeId);
-  const [category, setCategory] = useState(BUG_CATEGORIES[0]);
+  const [category, setCategory] = useState(categories[0]);
   const [setup, setSetup] = useState('');
   const [email, setEmail] = useState('');
   const [details, setDetails] = useState('');
@@ -148,15 +162,15 @@ export default function BugReportSection() {
     const cleanSetup = setup.trim();
     const cleanDetails = details.replace(/\s+/g, ' ').trim();
 
-    // 1. Mandatory Email validation
-    if (!cleanEmail) {
+    // 1. Email validation (mandatory for normal bug reports; optional on uninstall exit survey)
+    if (!isUninstall && !cleanEmail) {
       e.preventDefault();
       setClientError('Please enter your email address so we can reply to your bug report.');
       return;
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(cleanEmail)) {
+    if (cleanEmail && !emailRegex.test(cleanEmail)) {
       e.preventDefault();
       setClientError('Please enter a valid email address (e.g. name@example.com).');
       return;
@@ -178,7 +192,7 @@ export default function BugReportSection() {
 
     // 4. Moderation sanity check
     const violation =
-      containsAbuseOrSpam(cleanEmail, { allowEmail: true }) ||
+      (cleanEmail && containsAbuseOrSpam(cleanEmail, { allowEmail: true })) ||
       containsAbuseOrSpam(cleanSetup) ||
       containsAbuseOrSpam(cleanDetails);
     if (violation) {
@@ -194,7 +208,7 @@ export default function BugReportSection() {
     setDetails('');
     setSetup('');
     setEmail('');
-    setCategory(BUG_CATEGORIES[0]);
+    setCategory(categories[0]);
     setClientError('');
     handleRemoveAttachment();
     setShowLinkInput(false);
@@ -206,15 +220,35 @@ export default function BugReportSection() {
       <div className="max-w-3xl mx-auto">
         <div className="text-center mb-10">
           <p className="font-mono text-[11px] font-bold tracking-[0.12em] uppercase text-[#ffd2d7] mb-2.5">
-            Something broke?
+            {isUninstall ? 'Sorry to see you go' : 'Something broke?'}
           </p>
           <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-3">
-            Report a bug or awkward transition.
+            {isUninstall
+              ? 'Why did you uninstall CrossFade?'
+              : 'Report a bug or awkward transition.'}
           </h2>
           <p className="text-[#b3b3b3] text-base md:text-lg max-w-xl mx-auto">
-            Youutube Music ships layout updates without warning. If crossfade glitches, skips a track, or refuses to kick in, send a quick report below.
+            {isUninstall
+              ? 'Quick 10-second feedback helps us fix bugs and reduce dead air for everyone. If you noticed silence or a glitch, tell us below.'
+              : 'Youutube Music ships layout updates without warning. If crossfade glitches, skips a track, or refuses to kick in, send a quick report below.'}
           </p>
         </div>
+
+        {isUninstall && !state.succeeded && (
+          <div className="mb-6 bg-[#181818] border border-[#ffc862]/35 rounded-2xl px-5 py-4 text-xs sm:text-sm text-[#e5e5e5] flex flex-wrap items-center justify-between gap-3">
+            <span>
+              <strong className="text-[#ffc862]">Quick tip:</strong> If CrossFade didn&apos;t start right after installing, reload your open <span className="font-mono text-white">music.youtube.com</span> tab once and hit play.
+            </span>
+            <a
+              href={LINKS.cws}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs font-bold text-[#1ed760] hover:underline shrink-0"
+            >
+              Reinstall CrossFade →
+            </a>
+          </div>
+        )}
 
         {state.succeeded ? (
           <div
@@ -248,7 +282,9 @@ export default function BugReportSection() {
                   <Bug size={18} />
                 </span>
                 <div>
-                  <h3 className="text-lg font-extrabold text-white">Quick Bug Report</h3>
+                  <h3 className="text-lg font-extrabold text-white">
+                    {isUninstall ? 'Exit Feedback' : 'Quick Bug Report'}
+                  </h3>
                   <p className="text-xs text-[#b3b3b3]">
                     Delivered straight to Anmol’s inbox. Zero tracking.
                   </p>
@@ -257,13 +293,14 @@ export default function BugReportSection() {
             </div>
 
             {/* Hidden fields for Formspree */}
+            <input type="hidden" name="report_source" value={isUninstall ? 'uninstall_redirect' : 'website_form'} />
             <input type="hidden" name="screenshot_or_video" value={effectiveAttachment} />
             <input type="hidden" name="contact" value={email} />
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
               <div>
                 <label htmlFor="bug-category" className="block text-xs font-bold text-white mb-1.5">
-                  What broke?
+                  {isUninstall ? 'Main reason' : 'What broke?'}
                 </label>
                 <div className="relative">
                   <select
@@ -273,7 +310,7 @@ export default function BugReportSection() {
                     onChange={(e) => setCategory(e.target.value)}
                     className="w-full h-11 appearance-none bg-[#121212] border border-white/20 focus:border-[#ffd2d7] rounded-xl pl-3.5 pr-10 text-sm text-white outline-none cursor-pointer transition-colors"
                   >
-                    {BUG_CATEGORIES.map((item) => (
+                    {categories.map((item) => (
                       <option key={item} value={item} className="bg-[#121212] text-white">
                         {item}
                       </option>
@@ -315,20 +352,29 @@ export default function BugReportSection() {
               </div>
             </div>
 
-            {/* Mandatory Email Field */}
+            {/* Email Field (Mandatory for bug report, optional on uninstall feedback) */}
             <div className="mb-4">
               <label htmlFor="bug-email" className="block text-xs font-bold text-white mb-1.5">
-                Your email address <span className="text-[#ffd2d7]">*</span>
+                Your email address{' '}
+                {isUninstall ? (
+                  <span className="text-[#b3b3b3] font-normal">(optional)</span>
+                ) : (
+                  <span className="text-[#ffd2d7]">*</span>
+                )}
               </label>
               <input
                 id="bug-email"
                 name="email"
                 type="email"
-                required
+                required={!isUninstall}
                 maxLength={96}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="alex@gmail.com (so we can reply when it's resolved)"
+                placeholder={
+                  isUninstall
+                    ? 'Optional — enter your email if you want us to reply when fixed'
+                    : "alex@gmail.com (so we can reply when it's resolved)"
+                }
                 className="w-full h-11 bg-[#121212] border border-white/20 focus:border-[#ffd2d7] rounded-xl px-3.5 text-sm text-white placeholder:text-[#727272] outline-none transition-colors"
               />
               <ValidationError
@@ -522,6 +568,8 @@ export default function BugReportSection() {
                   ? 'Sending...'
                   : isUploading
                   ? 'Uploading media...'
+                  : isUninstall
+                  ? 'Send Feedback'
                   : 'Submit Bug Report'}
               </button>
             </div>
