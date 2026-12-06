@@ -73,6 +73,19 @@ export default function PrivacyAndFooter({
                       {isOpen && (
                         <div className="px-2 pb-5 text-sm md:text-base text-[#b3b3b3] leading-relaxed">
                           {item.a}
+                          {item.ctaHref && (
+                            <>
+                              <a
+                                href={item.ctaHref}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-[#ffc862] hover:underline font-semibold"
+                              >
+                                {item.ctaLabel}
+                              </a>
+                              {item.ctaSuffix}
+                            </>
+                          )}
                         </div>
                       )}
                     </div>

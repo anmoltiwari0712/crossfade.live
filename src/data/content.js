@@ -137,7 +137,10 @@ export const PRIVACY_FAQS = [
   },
   {
     q: 'Is it really free with zero tracking?',
-    a: 'Yes, free forever, lightweight, and 100% local inside your browser. No account, no subscriptions, no corporate fluff.',
+    a: 'Yes, free forever, lightweight, and 100% local inside your browser. No account, no subscriptions, no corporate fluff. Try it out — if you love it, ',
+    ctaLabel: 'buy me a coffee',
+    ctaHref: LINKS.buyMeACoffee,
+    ctaSuffix: ' to help keep updates going.',
   },
 ];
 
