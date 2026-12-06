@@ -152,7 +152,7 @@ export default function LiveAudioDemo({ duration, setDuration, curve, setCurve, 
           <div className="bg-gradient-to-b from-[#2b2028] via-[#1d181e] to-[#181818] border border-[#ffd2d7]/35 rounded-2xl p-6 md:p-7 flex flex-col shadow-2xl">
             <div className="flex items-center justify-between mb-4">
               <span className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#ffd2d7] text-black">
-                With CrossFade v3.0
+                With CrossFade v5.0
               </span>
 
               <div className="flex items-center gap-2 font-mono text-xs text-[#1ed760]">

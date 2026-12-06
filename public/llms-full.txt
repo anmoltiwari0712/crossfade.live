@@ -1,7 +1,7 @@
 # CrossFade for YouTube Music — Complete Technical & Architectural Specification
 
 ## Product Metadata
-- Title: CrossFade for UTube Music (CrossFade v3.0)
+- Title: CrossFade for UTube Music (CrossFade v5.0)
 - Author: Anmol Tiwari (https://bilkulanmol.vercel.app / https://github.com/anmoltiwari0712)
 - Official Production URL: https://crossfadelive.vercel.app/
 - Chrome Web Store Extension: https://chromewebstore.google.com/detail/crossfade-for-utube-music/efiacbdpmdpecdbkjfpoblkicbnemgno

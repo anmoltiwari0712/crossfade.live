@@ -199,7 +199,7 @@ export default function PrivacyAndFooter({
           </div>
 
           <div className="pt-6 flex flex-wrap items-center justify-between gap-4 text-xs text-[#727272]">
-            <p>CrossFade v3.0 · Built for listeners who hate dead air.</p>
+            <p>CrossFade v5.0 · Built for listeners who hate dead air.</p>
             <p>
               CrossFade is an independent browser extension and is not affiliated with, endorsed by, or sponsored by Spotify, YouTube, or Google.
             </p>
