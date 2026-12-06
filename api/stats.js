@@ -9,9 +9,9 @@ export default async function handler(req, res) {
 
   // Base stats with intelligent defaults and environment variable overrides
   const stats = {
-    installs: process.env.CHROME_STORE_INSTALLS || '400+',
+    installs: process.env.CHROME_STORE_INSTALLS || '700+',
     impressions: process.env.CHROME_STORE_IMPRESSIONS || '2,500+',
-    activeUsers: '400+',
+    activeUsers: '700+',
     rating: '5.0',
     ratingCount: '12',
     period: 'last 7 days',
@@ -43,6 +43,10 @@ export default async function handler(req, res) {
       const userMatch = html.match(/([0-9,]+(?:\+)?)\s*users/i);
       if (userMatch && userMatch[1]) {
         stats.activeUsers = `${userMatch[1]} users`;
+        const numericUsers = Number(userMatch[1].replace(/[^0-9]/g, ''));
+        if (!process.env.CHROME_STORE_INSTALLS && numericUsers > 700) {
+          stats.installs = `${userMatch[1].replace(/\+?$/, '')}+`;
+        }
       }
 
       // Extract rating if present

@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react';
 
 const DEFAULT_STATS = {
-  installs: '400+',
+  installs: '700+',
   impressions: '2,500+',
-  activeUsers: '400+',
+  activeUsers: '700+',
   rating: '5.0',
   ratingCount: '12',
   period: 'last 7 days',
